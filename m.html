@@ -2910,17 +2910,7 @@ window.__mb = {
       + '<span class="s">' + (s.d ? '船讯网' : '') + '</span>'
       + '</div>';
 
-    // 二、AI 测算：时间 + 置信度，不显示计划值；过期未确认时给状态，不给过期时间
-    const st = e.hub_state;
-    const aiP = st === 'arrived' ? '已到港 ' + (e.hub || '小铲滩')
-              : '预计抵港 ' + (e.hub || '小铲滩');
-    const aiV = st === 'pending' ? '待确认'
-              : (e.hub_mid ? md(e.hub_mid) : '—');
-    r += etaRow('AI 测算', aiP, aiV,
-      conf ? (CONF_TXT[conf] || conf) : '',
-      conf ? 'c-' + (CONF_CLS[conf] || 'r') : '');
-
-    // 三、DTS：船期表计划值（Schedules 的 Berth ETA）
+    // 二、DTS：船期表计划值（Schedules 的 Berth ETA）
     // 装卸标记与桌面浮窗同一口径（Schedules 的 LOAD / DISCHARGE 列）：
     // LOAD=N 装不了 → 只卸不装；DISCHARGE=N 卸不了 → 只装不卸；两个都 N → 这圈不作业。
     // 取的是 hub_load/hub_disch，也就是与左边计划值同一圈，不会串到下一班。
@@ -2932,6 +2922,16 @@ window.__mb = {
     r += etaRow('DTS',
       '计划抵港 ' + (e.hub || '小铲滩') + (ldTag ? '<i class="tag">（' + ldTag + '）</i>' : ''),
       e.hub_plan ? md(e.hub_plan) : '—', '船期表');
+
+    // 三、AI 测算：时间 + 置信度，不显示计划值；过期未确认时给状态，不给过期时间
+    const st = e.hub_state;
+    const aiP = st === 'arrived' ? '已到港 ' + (e.hub || '小铲滩')
+              : '预计抵港 ' + (e.hub || '小铲滩');
+    const aiV = st === 'pending' ? '待确认'
+              : (e.hub_mid ? md(e.hub_mid) : '—');
+    r += etaRow('AI 测算', aiP, aiV,
+      conf ? (CONF_TXT[conf] || conf) : '',
+      conf ? 'c-' + (CONF_CLS[conf] || 'r') : '');
 
     r += '</div>';
 
