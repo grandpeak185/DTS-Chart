@@ -1528,14 +1528,15 @@ function etaBlock(s){
   const tag = (ld === 'N' && dg === 'N') ? '（不安排装卸）'
             : (ld === 'N') ? '（只卸不装）'
             : (dg === 'N') ? '（只装不卸）' : '';
-  h += '<div class="eblk">'
+  var hd = '<div class="eblk">'
      + '<div class="eh"><span>DTS 计划抵港</span></div>'
      + (plan
         ? '<div class="erow hub"><span>' + (e.hub || '小铲滩') + '<span class="tag">' + tag + '</span></span>'
           + '<span class="t">' + plan + '</span></div>'
         : '<div class="erow none">无' + (e.hub || '小铲滩') + '挂靠计划</div>')
      + '</div>';
-  return h + '</div>';
+  // DTS 计划在上、AI 测算在下：先给船期表的基准，再看推算差多少
+  return hd + h + '</div>';
 }
 /* ---------- 船舶浮窗：船舶规范可展开 ---------- */
 const SPEC_ICON = '<svg width="8" height="11" viewBox="0 0 10 12" aria-hidden="true" style="flex:none">'
