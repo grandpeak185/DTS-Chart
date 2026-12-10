@@ -1,5 +1,5 @@
 /* 图卷海内潮 · Service Worker（版本号由构建写入） */
-const V = 'hak-xct-462704065f';
+const V = 'hak-xct-7982e8afcc';
 const CORE = ['./m.html', './manifest.webmanifest', './icon-192.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
